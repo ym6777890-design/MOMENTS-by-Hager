@@ -14,6 +14,7 @@ import { Card, CardImage, CardContent, CardTitle, CardDescription } from "@/comp
 const services = [
   {
     id: "engagement",
+    image: "engagement-mirror.webp",
     icon: Sparkles,
     titleAr: "ديكورات خطوبة",
     titleEn: "Engagement Decorations",
@@ -22,6 +23,7 @@ const services = [
   },
   {
     id: "fatha",
+    image: "red-fatha-stage.webp",
     icon: Gift,
     titleAr: "ديكورات فَتْحَة",
     titleEn: "Fatha Decorations",
@@ -30,6 +32,7 @@ const services = [
   },
   {
     id: "birthday",
+    image: "birthday-yellow.webp",
     icon: Cake,
     titleAr: "أعياد ميلاد",
     titleEn: "Birthday Decorations",
@@ -38,14 +41,16 @@ const services = [
   },
   {
     id: "sebou",
+    image: "baby-sobou.webp",
     icon: Baby,
-    titleAr: "ديكوراتسبوع",
+    titleAr: "ديكورات سبوع",
     titleEn: "Sebou Decorations",
     descAr: "تصاميم رقيقة ومبهجة لحفلات السبوع",
     descEn: "Delicate and cheerful designs for Sebou parties",
   },
   {
     id: "henna",
+    image: "henna-flowers.webp",
     icon: Music,
     titleAr: "حفلات حنة",
     titleEn: "Henna Parties",
@@ -54,6 +59,7 @@ const services = [
   },
   {
     id: "custom",
+    image: "wedding-white-stage.webp",
     icon: Palette,
     titleAr: "تصاميم مخصصة",
     titleEn: "Custom Designs",
@@ -62,6 +68,7 @@ const services = [
   },
   {
     id: "favors",
+    image: "glass-table.webp",
     icon: Scissors,
     titleAr: "هدايا المناسبات",
     titleEn: "Event Favors & Gifts",
@@ -102,7 +109,7 @@ export const Services = () => {
             return (
               <Card key={service.id} hover className="group">
                 <CardImage
-                  src="#"
+                  src={`${import.meta.env.BASE_URL}assets/gallery/${service.image}`}
                   alt={i18n.language === "ar" ? service.titleAr : service.titleEn}
                   aspect="square"
                 />

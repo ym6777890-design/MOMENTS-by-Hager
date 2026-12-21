@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { ChevronRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const occasions = [
   { value: "all", labelAr: "جميع المناسبات", labelEn: "All Occasions" },
@@ -14,6 +14,14 @@ const occasions = [
 export const DiscoverMoment = () => {
   const { t, i18n } = useTranslation();
   const [selected, setSelected] = React.useState("all");
+  const momentImages = [
+    "engagement-mirror.webp",
+    "engagement-stage.webp",
+    "red-fatha-stage.webp",
+    "celebration-balloon-arch.webp",
+    "baby-sobou.webp",
+    "henna-flowers.webp",
+  ];
 
   return (
     <section id="discover" className="py-24 bg-cream relative overflow-hidden">
@@ -51,18 +59,24 @@ export const DiscoverMoment = () => {
         </div>
 
         <div className="scroll-reveal grid md:grid-cols-2 lg:grid-cols-3 gap-8" style={{ transitionDelay: "0.3s" }}>
-          {[1, 2, 3, 4, 5, 6].map((i) => (
-            <div key={i} className="group relative overflow-hidden rounded-2xl cursor-pointer">
-              <div className="image-placeholder w-full h-64 group-hover:scale-105 transition-transform duration-500">
-                placeholder image {i}
-              </div>
+          {momentImages.map((image, i) => (
+            <a
+              href="#portfolio"
+              key={image}
+              className="group relative overflow-hidden rounded-2xl cursor-pointer"
+            >
+              <img
+                src={`${import.meta.env.BASE_URL}assets/gallery/${image}`}
+                alt={`تصميم مناسبة ${i + 1} من MOMENTS by Hager`}
+                className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
+              />
               <div className="absolute inset-0 bg-warm-brown/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center">
-                <ChevronRight className="w-6 h-6 text-champagne mb-2" />
+                <ArrowUpRight className="w-6 h-6 text-champagne mb-2" />
                 <span className="text-cream font-serif font-bold">
-                  View Details
+                  عرض التفاصيل
                 </span>
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </div>

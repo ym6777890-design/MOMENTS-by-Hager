@@ -34,13 +34,6 @@ export default function App() {
     setIsAdmin(false);
   };
 
-  const changeLanguage = (lang: "ar" | "en") => {
-    i18n.changeLanguage(lang);
-    localStorage.setItem("moments-lang", lang);
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    document.documentElement.lang = lang;
-  };
-
   const currentDir = document.documentElement.dir;
 
   return (
@@ -65,23 +58,6 @@ export default function App() {
             </>
           ) : (
             <AdminDashboard />
-          )}
-
-          {!isAdmin && (
-            <div className="fixed bottom-6 left-6 z-50 flex gap-3">
-              <button
-                onClick={() => changeLanguage("ar")}
-                className="w-10 h-10 rounded-full bg-warm-brown flex items-center justify-center text-cream hover:bg-deep-gold transition-colors text-xs font-bold"
-              >
-                AR
-              </button>
-              <button
-                onClick={() => changeLanguage("en")}
-                className="w-10 h-10 rounded-full bg-champagne flex items-center justify-center text-warm-brown hover:bg-deep-gold transition-colors text-xs font-bold"
-              >
-                EN
-              </button>
-            </div>
           )}
 
           {isAdmin && (

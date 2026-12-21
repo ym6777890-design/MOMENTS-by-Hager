@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Quote, Sparkles, Heart } from "lucide-react";
 import { AnimatedLine, SignatureAnimation } from "@/components/layout/AnimatedLine";
-import { Card, CardContent, CardTitle, CardDescription } from "@/components/ui/Card";
+const storyImage = `${import.meta.env.BASE_URL}assets/gallery/engagement-signature.webp`;
 export const BrandStory = () => {
   const { t, i18n } = useTranslation();
 
@@ -17,7 +17,7 @@ export const BrandStory = () => {
       icon: Sparkles,
       titleAr: "لمسة شخصية",
       titleEn: "Personal Touch",
-      textAr: "هager تصمم وتنفيذ جميع الديكورات بنفسها",
+      textAr: "هاجر تصمم وتنفيذ جميع الديكورات بنفسها",
       textEn: "Hager personally designs and executes every decoration",
     },
     {
@@ -75,9 +75,11 @@ export const BrandStory = () => {
 
           <div className="lg:col-span-7">
             <div className="relative h-[500px] bg-dusty-rose rounded-2xl overflow-hidden">
-              <div className="image-placeholder w-full h-full">
-                صورة توضيحية لهager - ستُستبدل بصور حقيقية
-              </div>
+              <img
+                src={storyImage}
+                alt="تفصيل من ديكور خطوبة من تنفيذ MOMENTS by Hager"
+                className="w-full h-full object-cover"
+              />
             </div>
           </div>
         </div>

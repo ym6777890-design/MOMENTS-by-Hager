@@ -12,14 +12,18 @@ const filterOptions = [
 ];
 
 const portfolioItems = [
-  { id: 1, occasion: "engagement", aspect: "square" as const },
-  { id: 2, occasion: "fatha", aspect: "portrait" as const },
-  { id: 3, occasion: "birthday", aspect: "landscape" as const },
-  { id: 4, occasion: "sebou", aspect: "square" as const },
-  { id: 5, occasion: "henna", aspect: "wide" as const },
-  { id: 6, occasion: "custom", aspect: "portrait" as const },
-  { id: 7, occasion: "engagement", aspect: "wide" as const },
-  { id: 8, occasion: "birthday", aspect: "square" as const },
+  { id: 1, occasion: "engagement", image: "engagement-mirror.webp", alt: "ديكور خطوبة بتفاصيل وردية ومرايا" },
+  { id: 2, occasion: "engagement", image: "engagement-signature.webp", alt: "تنسيق خطوبة بعلامة ترحيبية وزهور" },
+  { id: 3, occasion: "engagement", image: "engagement-stage.webp", alt: "ركنة خطوبة بتنسيق فاخر" },
+  { id: 4, occasion: "fatha", image: "red-fatha-stage.webp", alt: "ديكور فَتْحَة باللونين الأحمر والأبيض" },
+  { id: 5, occasion: "fatha", image: "fatha-backdrop.webp", alt: "خلفية مناسبات بتفاصيل ذهبية" },
+  { id: 6, occasion: "birthday", image: "birthday-yellow.webp", alt: "ديكور عيد ميلاد بتقويم بالونات أصفر" },
+  { id: 7, occasion: "birthday", image: "birthday-sign.webp", alt: "تنسيق عيد ميلاد بإطار ترحيبي" },
+  { id: 8, occasion: "sebou", image: "baby-sobou.webp", alt: "ديكور سبوع بألوان زرقاء وذهبية" },
+  { id: 9, occasion: "sebou", image: "baby-blue-entrance.webp", alt: "مدخل سبوع بتنسيق أزرق وذهبي" },
+  { id: 10, occasion: "henna", image: "henna-flowers.webp", alt: "ديكور حنة بتنسيق زهور راقي" },
+  { id: 11, occasion: "custom", image: "wedding-white-stage.webp", alt: "تصميم مناسبات مخصص باللون الأبيض" },
+  { id: 12, occasion: "custom", image: "circular-mirror.webp", alt: "تفصيل مرايا وورود لتصميم مخصص" },
 ];
 
 const occasionLabels: Record<string, string> = {
@@ -56,7 +60,7 @@ export const Portfolio = () => {
             معرض أعمالنا
           </h2>
           <p className="text-dusty-rose/80 text-lg max-w-2xl mx-auto leading-relaxed">
-            إطلالة على لمسات هager في المناسبات
+            إطلالة على لمسات هاجر في المناسبات
           </p>
         </div>
 
@@ -86,9 +90,12 @@ export const Portfolio = () => {
               }}
               className="group relative overflow-hidden rounded-xl cursor-pointer"
             >
-              <div className="image-placeholder w-full h-64 group-hover:scale-105 transition-transform duration-500">
-                صورة توضيحية - سيتم استبدالها بصور هager الفعلية
-              </div>
+              <img
+                src={`${import.meta.env.BASE_URL}assets/gallery/${item.image}`}
+                alt={item.alt}
+                loading="lazy"
+                className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
+              />
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                 <Search className="w-8 h-8 text-cream" />
               </div>
@@ -121,9 +128,11 @@ export const Portfolio = () => {
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
-            <div className="image-placeholder w-full h-[500px] rounded-xl mx-auto">
-              Image {currentImage}
-            </div>
+            <img
+              src={`${import.meta.env.BASE_URL}assets/gallery/${portfolioItems[currentImage - 1].image}`}
+              alt={portfolioItems[currentImage - 1].alt}
+              className="w-full max-h-[80vh] object-contain rounded-xl mx-auto"
+            />
             <button
               onClick={(e: React.MouseEvent) => {
                 e.stopPropagation();

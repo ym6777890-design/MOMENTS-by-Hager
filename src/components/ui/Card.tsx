@@ -42,7 +42,7 @@ export const CardImage = React.forwardRef<HTMLDivElement, CardImageProps>(
         className={cn("relative overflow-hidden bg-dusty-rose", aspectClasses[aspect], className)}
         {...props}
       >
-        <div className="image-placeholder w-full h-full">{alt}</div>
+        <img src={src} alt={alt} loading="lazy" className="w-full h-full object-cover" />
       </div>
     );
   },

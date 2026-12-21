@@ -8,7 +8,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = "primary", size = "md", isMagnetic = false, ...props }, ref) => {
+  ({ className, variant = "primary", size = "md", isMagnetic: _isMagnetic = false, ...props }, ref) => {
     const variants = {
       primary: "bg-warm-brown text-cream hover:bg-deep-gold transition-colors",
       outline: "border border-warm-brown text-warm-brown hover:bg-warm-brown hover:text-cream transition-colors",

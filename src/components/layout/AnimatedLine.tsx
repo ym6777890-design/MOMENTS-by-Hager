@@ -37,14 +37,17 @@ export const SignatureAnimation: React.FC = () => {
 export const GoldParticles: React.FC<{ count?: number }> = ({ count = 20 }) => {
   const particles = React.useMemo(
     () =>
-      Array.from({ length: count }, (_, i) => ({
-        id: i,
-        left: Math.random() * 100,
-        top: Math.random() * 100,
-        size: Math.random() * 6 + 2,
-        delay: Math.random() * 5,
-        duration: Math.random() * 4 + 4,
-      })),
+      Array.from({ length: count }, (_, i) => {
+        const angle = (i + 1) * 137.508 * (Math.PI / 180);
+        return {
+          id: i,
+          left: 50 + Math.cos(angle) * (24 + (i % 5) * 8),
+          top: 50 + Math.sin(angle) * (24 + (i % 7) * 6),
+          size: 2 + (i % 4),
+          delay: (i % 5) * 0.8,
+          duration: 4 + (i % 4),
+        };
+      }),
     [count],
   );
 

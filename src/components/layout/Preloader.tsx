@@ -33,7 +33,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onFinish }) => {
             />
           </circle>
         </svg>
-        <Sparkles className="absolute -top-4 -right-4 w-6 h-6 text-champagne animate-bounce" />
+        <Sparkles className="absolute -top-4 -right-4 w-6 h-6 text-champagne animate-pulse" />
       </div>
       <h1 className="font-serif text-4xl font-bold text-warm-brown tracking-tight mb-2">
         MOMENTS

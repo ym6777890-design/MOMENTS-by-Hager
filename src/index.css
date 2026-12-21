@@ -128,15 +128,3 @@ body {
 .magnetic {
   transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
 }
-
-.image-placeholder {
-  background-color: var(--color-dusty-rose);
-  background-image: radial-gradient(circle at 30% 30%, var(--color-champagne) 0%, transparent 40%),
-    radial-gradient(circle at 70% 70%, var(--color-deep-gold) 0%, transparent 40%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-warm-brown);
-  font-family: var(--font-serif);
-  font-style: italic;
-}

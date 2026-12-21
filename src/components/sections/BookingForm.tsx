@@ -20,15 +20,7 @@ export const BookingForm = () => {
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [submitted, setSubmitted] = React.useState(false);
 
-  const formData = React.useRef<{
-    name: string;
-    phone: string;
-    occasion: string;
-    date: string;
-    location: string;
-    style: string;
-    details: string;
-  }>({
+  const [formData, setFormData] = React.useState({
     name: "",
     phone: "",
     occasion: "",
@@ -37,11 +29,10 @@ export const BookingForm = () => {
     style: "",
     details: "",
   });
-
-  const errors = React.useRef<Record<string, string>>({});
-
+  const [errors, setErrors] = React.useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = React.useState("");
   const validateStep = (): boolean => {
-    const current = formData.current;
+    const current = formData;
     const newErrors: Record<string, string> = {};
 
     if (step === 1) {
@@ -53,7 +44,7 @@ export const BookingForm = () => {
       if (!current.location.trim()) newErrors.location = "يرجى إدخال الموقع";
     }
 
-    errors.current = newErrors;
+    setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
@@ -63,10 +54,11 @@ export const BookingForm = () => {
 
     setIsSubmitting(true);
     try {
-      await sendBookingRequest(formData.current);
+      await sendBookingRequest(formData);
       setSubmitted(true);
     } catch (err) {
       console.error(err);
+      setSubmitError("تعذر إرسال الطلب حاليًا. يرجى المحاولة مرة أخرى.");
     } finally {
       setIsSubmitting(false);
     }
@@ -94,7 +86,9 @@ export const BookingForm = () => {
           <Button variant="gold" onClick={() => {
             setSubmitted(false);
             setStep(1);
-            formData.current = { name: "", phone: "", occasion: "", date: "", location: "", style: "", details: "" };
+            setFormData({ name: "", phone: "", occasion: "", date: "", location: "", style: "", details: "" });
+            setErrors({});
+            setSubmitError("");
           }}>
             طلب جديد
           </Button>
@@ -109,16 +103,16 @@ export const BookingForm = () => {
       <div className="max-w-3xl mx-auto px-6 relative z-10">
         <div className="mb-12 text-center">
           <div className="flex items-center justify-center gap-2 mb-6">
-            <span className="w-1 h-1 bg-deep-gold rounded-full" />
-            <span className="text-deep-gold font-serif font-bold text-sm tracking-[0.3em] uppercase">
+            <span className="w-1 h-1 bg-champagne rounded-full" />
+            <span className="text-champagne font-serif font-bold text-sm tracking-[0.3em] uppercase">
               احجز مناسبتك
             </span>
-            <span className="w-1 h-1 bg-deep-gold rounded-full" />
+            <span className="w-1 h-1 bg-champagne rounded-full" />
           </div>
-          <h2 className="font-serif text-4xl md:text-5xl font-bold text-warm-brown mb-6">
+          <h2 className="font-serif text-4xl md:text-5xl font-bold text-cream mb-6">
             احجز مناسبتك
           </h2>
-          <p className="text-dusty-rose/80 text-lg max-w-xl mx-auto leading-relaxed">
+          <p className="text-dusty-rose/90 text-lg max-w-xl mx-auto leading-relaxed">
             املأ النموذج وسنتواصل معك في أقرب وقت
           </p>
         </div>
@@ -128,7 +122,7 @@ export const BookingForm = () => {
             <div
               key={s.id}
               className={`flex items-center gap-2 ${
-                step >= s.id ? "text-warm-brown font-bold" : "text-dusty-rose/40"
+                step >= s.id ? "text-cream font-bold" : "text-dusty-rose/50"
               }`}
             >
               <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs ${
@@ -143,22 +137,27 @@ export const BookingForm = () => {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
+          {submitError && (
+            <p role="alert" className="rounded-lg border border-dusty-rose/40 bg-cream px-4 py-3 text-sm text-warm-brown">
+              {submitError}
+            </p>
+          )}
           {step === 1 && (
             <>
               <div className="grid md:grid-cols-2 gap-6">
                 <Input
                   label="اسمك الكامل"
-                  value={formData.current.name}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => { formData.current.name = e.target.value; }}
-                  error={errors.current.name}
+                  value={formData.name}
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
+                  error={errors.name}
                   required
                 />
                 <Input
                   label="رقم الهاتف"
                   type="tel"
-                  value={formData.current.phone}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => { formData.current.phone = e.target.value; }}
-                  error={errors.current.phone}
+                  value={formData.phone}
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData((prev) => ({ ...prev, phone: e.target.value }))}
+                  error={errors.phone}
                   required
                 />
               </div>
@@ -170,9 +169,9 @@ export const BookingForm = () => {
               <div className="grid md:grid-cols-2 gap-6">
                 <Select
                   label="نوع المناسبة"
-                  value={formData.current.occasion}
-                  onChange={(e: React.ChangeEvent<HTMLSelectElement>) => { formData.current.occasion = e.target.value; }}
-                  error={errors.current.occasion}
+                  value={formData.occasion}
+                  onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setFormData((prev) => ({ ...prev, occasion: e.target.value }))}
+                  error={errors.occasion}
                 >
                   <option value="">اختر مناسبة</option>
                   {OCCASION_TYPES.map((opt) => (
@@ -184,21 +183,21 @@ export const BookingForm = () => {
                 <Input
                   label="تاريخ الحدث"
                   type="date"
-                  value={formData.current.date}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => { formData.current.date = e.target.value; }}
-                  error={errors.current.date}
+                  value={formData.date}
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData((prev) => ({ ...prev, date: e.target.value }))}
+                  error={errors.date}
                 />
               </div>
               <Input
                 label="الموقع"
-                value={formData.current.location}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => { formData.current.location = e.target.value; }}
-                error={errors.current.location}
+                value={formData.location}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData((prev) => ({ ...prev, location: e.target.value }))}
+                error={errors.location}
               />
               <Select
                 label="النمط المفضل"
-                value={formData.current.style}
-                onChange={(e: React.ChangeEvent<HTMLSelectElement>) => { formData.current.style = e.target.value; }}
+                value={formData.style}
+                onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setFormData((prev) => ({ ...prev, style: e.target.value }))}
               >
                 <option value="">اختر نمطًا</option>
                 {STYLE_OPTIONS.map((opt) => (
@@ -209,8 +208,8 @@ export const BookingForm = () => {
               </Select>
               <Textarea
                 label="تفاصيل إضافية"
-                value={formData.current.details}
-                onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => { formData.current.details = e.target.value; }}
+                value={formData.details}
+                onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setFormData((prev) => ({ ...prev, details: e.target.value }))}
               />
             </>
           )}

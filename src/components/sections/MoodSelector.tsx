@@ -15,7 +15,7 @@ const moods = [
     id: "romantic",
     titleAr: "رومانسي",
     titleEn: "Romantic",
-    descAr: "تصاميم رومانسية مع لمسات من색 الوردي الغباري",
+    descAr: "تصاميم رومانسية بلمسات وردية ناعمة",
     descEn: "Romantic designs with dusty rose touches",
     color: "bg-dusty-rose/30",
     icon: Heart,
