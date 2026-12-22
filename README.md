@@ -1,32 +1,19 @@
-# React + TypeScript + Vite
+﻿# MOMENTS by Hager
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+موقع ثابت (HTML/CSS/JS بدون build) لديكورات المناسبات. الموقع كله في مجلد `site/`.
 
-Currently, two official plugins are available:
+## التعديل
+- **المحتوى** (الصور، الآراء، الفيديوهات، التيك توك، المناطق، الواتساب): `site/content.js`
+- **الشكل**: `site/style.css`
+- **الصور**: `site/images/`
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+أي قسم فاضي (آراء / فيديوهات) بيختفي لوحده. الحجز بيتحوّل لرسالة واتساب جاهزة.
 
-## React Compiler
+## النشر
+أي push على `main` بينشر تلقائيًا على GitHub Pages عن طريق `.github/workflows/deploy.yml`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## النسخة القديمة
+تطبيق React + Supabase القديم محفوظ في الفرع `legacy-react-app`. (الـ Supabase لم يكن مضبوطًا في النشر، فكانت طلبات الحجز لا تُحفظ.)
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## تشغيل محلي
+أي سيرفر ثابت، مثلًا: `npx serve site`
